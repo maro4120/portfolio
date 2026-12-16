@@ -623,3 +623,29 @@ button, summary, .text-link, .work__link, .work__hint, .header-cta, .menu-toggle
   .works-page .works-points .promise { max-width: 924px; margin-inline: auto; }
   .works-page .works-points .promise__item { grid-template-columns: minmax(0, 560px) 300px; column-gap: 64px; justify-content: start; }
 }
+
+/* 仕組み化の事例（12/16）：WORKS の最後に3枚。数字（前→後）を一番大きく見せる */
+.card__more { justify-self: center; margin-top: 24px; color: #c6e5de; }
+.kaizen { margin-top: 64px; scroll-margin-top: 96px; }
+.kaizen:focus { outline: none; }
+.kaizen__en { text-align: center; color: var(--green); font: 600 15px "Josefin Sans", sans-serif; letter-spacing: .24em; }
+.kaizen__ttl { text-align: center; font-size: 23px; margin: 12px 0 16px; }
+.kaizen__lead { text-align: center; margin-bottom: 32px; }
+.kaizen-grid { display: grid; gap: 24px; }
+.kaizen-item { display: flex; flex-direction: column; padding: 28px 24px; background: var(--paper); color: var(--navy); }
+.kaizen-item__kind { color: var(--green); font-size: 15px; }
+.kaizen-item__num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 16px; font: 600 18px "Josefin Sans", "Shippori Mincho", serif; color: #5b6b7a; }
+.kaizen-item__num i { font-style: normal; color: var(--green); }
+.kaizen-item__num strong { font-size: 34px; color: var(--green); line-height: 1.1; }
+.kaizen-item__ttl { word-break: keep-all; overflow-wrap: anywhere; font-size: 19px; line-height: 1.6; margin: 16px 0 12px; }
+.kaizen-item__text { font-size: 15.5px; line-height: 1.9; }
+.kaizen-item__tools { margin-top: auto; padding-top: 16px; font-size: 14px; color: #435950; }
+.kaizen-item__tools::before { content: "使った道具："; }
+@media (min-width: 960px) {
+  .card--wide { grid-row: span 5; }
+  .home #service .card__more { color: var(--green); }
+  .home #works .kaizen { grid-column: 1 / -1; margin-top: 40px; }
+  .home #works .kaizen__en { color: var(--mint); font-size: 20px; }
+  .home #works .kaizen__ttl { font-size: 28px; }
+  .kaizen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+}

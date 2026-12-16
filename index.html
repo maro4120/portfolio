@@ -84,9 +84,9 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" /></noscript>
-    <link rel="stylesheet" href="./css/top.css?v=19" />
+    <link rel="stylesheet" href="./css/top.css?v=21" />
     <script src="./js/top-hero.js?v=8" defer></script>
-    <script src="./js/top.js?v=12" defer></script>
+    <script src="./js/top.js?v=13" defer></script>
   </head>
   <body class="home">
         <header class="header">
@@ -202,6 +202,7 @@
                 <li>GAS・AIでの自動化</li>
                 <li>オンラインでの事務サポート</li>
               </ul>
+              <a class="text-link card__more" href="#kaizen">仕組み化の事例を見る ↓</a>
             </article>
           </div>
         </div>
@@ -304,6 +305,36 @@
             </div>
           </div>
 
+          <div class="kaizen" id="kaizen">
+            <p class="kaizen__en">SYSTEMS</p>
+            <h3 class="kaizen__ttl">仕組み化の事例</h3>
+            <p class="kaizen__lead">
+              <span class="nb">ホームページのほかに、</span><span class="nb">毎日の手作業を</span><span class="nb">「回る形」にしています。</span>
+            </p>
+            <div class="kaizen-grid">
+              <article class="kaizen-item">
+                <p class="kaizen-item__kind">受験管理｜スクールの業務委託で作成</p>
+                <p class="kaizen-item__num"><span>10分</span><i aria-hidden="true">→</i><strong>3秒</strong></p>
+                <h4 class="kaizen-item__ttl">受験生の試験日程を、<wbr />すぐ確かめられるように</h4>
+                <p class="kaizen-item__text">生徒ごとに受験先の採用ページを開き、申込締切・一次試験・二次試験・最終発表の日程を調べていました。日程をまとめて管理するNotionの仕組みを作り、名前で検索すれば日程まで分かるようにしました。講師がマニュアルを読まなくても使える画面にしています。</p>
+                <p class="kaizen-item__tools">Notion</p>
+              </article>
+              <article class="kaizen-item">
+                <p class="kaizen-item__kind">情報収集｜自分の業務</p>
+                <p class="kaizen-item__num"><span>1日30分</span><i aria-hidden="true">→</i><strong>5分</strong></p>
+                <h4 class="kaizen-item__ttl">3つのサイトの新着を、<wbr />自動で集めて仕分け</h4>
+                <p class="kaizen-item__text">毎日3つのサイトを開いて、新しい情報を探していました。新着を自動で集め、条件に合うかどうかをAIが先に仕分けする仕組みにしました。今は、まとまった結果を読むだけです。</p>
+                <p class="kaizen-item__tools">Python・AI（Claude）</p>
+              </article>
+              <article class="kaizen-item">
+                <p class="kaizen-item__kind">経理｜自分の業務</p>
+                <p class="kaizen-item__num"><span>月1〜2時間</span><i aria-hidden="true">→</i><strong>15分</strong></p>
+                <h4 class="kaizen-item__ttl">カードの明細の記帳を、<wbr />AIで仕訳まで</h4>
+                <p class="kaizen-item__text">明細を1件ずつ仕訳すると、月に1〜2時間かかる見込みでした。AIが明細を読み取って勘定科目を選び、会計ソフトに登録するところまで仕組みにしました。迷う明細だけ、こちらで確かめています。</p>
+                <p class="kaizen-item__tools">マネーフォワード クラウド・AI（Claude）</p>
+              </article>
+            </div>
+          </div>
 
         </div>
       </section><section class="section section--alt" id="price">
