@@ -472,3 +472,54 @@ document.querySelectorAll('.faq__item').forEach(details => {
     };
   });
 });
+// 12/16 ほめまろ：ページ内リンク「仕組み化の事例を見る」は、パッと切り替わると
+// どこへ飛んだのか分からなくなるので、速めのスクロールで移動して見せる。
+// 動きを減らす設定の人には、これまでどおり一瞬で移動する。ホイールや指で触ったらそこで止める。
+(() => {
+  'use strict';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  document.querySelectorAll('a.card__more[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      history.pushState(null, '', link.hash);
+      const land = () => {
+        const previous = target.getAttribute('tabindex');
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        target.addEventListener('blur', () => {
+          if (previous === null) target.removeAttribute('tabindex');
+          else target.setAttribute('tabindex', previous);
+        }, { once: true });
+      };
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const startY = window.scrollY;
+      const endY = Math.max(0, target.getBoundingClientRect().top + startY - margin);
+      const distance = endY - startY;
+      if (reduce.matches || Math.abs(distance) < 2) {
+        window.scrollTo({ top: endY, behavior: 'instant' });
+        land();
+        return;
+      }
+      // 遠くても0.7秒以内に着く速さ
+      const duration = Math.min(700, 300 + Math.abs(distance) * 0.1);
+      const start = performance.now();
+      let stopped = false;
+      const stop = () => { stopped = true; };
+      window.addEventListener('wheel', stop, { once: true, passive: true });
+      window.addEventListener('touchstart', stop, { once: true, passive: true });
+      const step = (now) => {
+        if (stopped) return;
+        const t = Math.min(1, (now - start) / duration);
+        window.scrollTo({ top: startY + distance * ease(t), behavior: 'instant' });
+        if (t < 1) { requestAnimationFrame(step); return; }
+        window.removeEventListener('wheel', stop);
+        window.removeEventListener('touchstart', stop);
+        land();
+      };
+      requestAnimationFrame(step);
+    });
+  });
+})();

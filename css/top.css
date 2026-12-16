@@ -626,7 +626,8 @@ button, summary, .text-link, .work__link, .work__hint, .header-cta, .menu-toggle
 
 /* 仕組み化の事例（12/16）：WORKS の最後に3枚。数字（前→後）を一番大きく見せる */
 .card__more { justify-self: center; margin-top: 24px; color: #c6e5de; }
-.kaizen { margin-top: 64px; }
+.kaizen { margin-top: 64px; scroll-margin-top: 96px; }
+.kaizen:focus { outline: none; }
 .kaizen__en { text-align: center; color: var(--green); font: 600 15px "Josefin Sans", sans-serif; letter-spacing: .24em; }
 .kaizen__ttl { text-align: center; font-size: 23px; margin: 12px 0 16px; }
 .kaizen__lead { text-align: center; margin-bottom: 32px; }
