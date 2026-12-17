@@ -651,12 +651,15 @@ button, summary, .text-link, .work__link, .work__hint, .header-cta, .menu-toggle
 }
 
 /* Migration support and compact home announcement (2026-12-17). */
-.topics { background: #e1efeb; color: var(--navy); border-bottom: 1px solid #12776b30; padding: 12px 24px; }
-.topics__inner { max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; }
-.topics__label { font: 600 12px/1.5 "Josefin Sans", sans-serif; color: var(--green); }
-.topics time, .topics a { font-size: 12px; }
-.topics a { grid-column: 3; grid-row: 1; font-family: "Hiragino Sans", sans-serif; text-decoration: underline; text-underline-offset: 4px; }
-.topics__text { grid-column: 1 / -1; grid-row: 2; min-width: 0; font-size: 14px; line-height: 1.7; }
+.topics { background: var(--navy); color: #fff; padding: 16px 20px; border-block: 3px solid #2bb3a3; }
+.topics__inner { max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.topics__icon { grid-row: 1 / span 2; width: 44px; height: 44px; color: #2bb3a3; }
+.topics__head { display: flex; align-items: center; gap: 10px; }
+.topics__label { font: 700 12px/1 "Hiragino Sans", sans-serif; background: #2bb3a3; color: var(--navy); padding: 5px 10px; border-radius: 999px; letter-spacing: .08em; }
+.topics time { font-size: 12px; opacity: .8; }
+.topics__text { grid-column: 2; min-width: 0; font-size: 16px; line-height: 1.6; font-weight: 600; }
+.topics a { grid-column: 1 / -1; justify-self: stretch; text-align: center; font: 600 14px/1 "Hiragino Sans", sans-serif; color: var(--navy); background: #fff; padding: 12px 18px; border-radius: 999px; text-decoration: none; }
+.topics a:hover { background: #2bb3a3; }
 .hikkoshi-page .section { padding-block: 56px; }
 .hikkoshi-page .section:nth-child(even) { background: #e8f0ec; }
 .hikkoshi-page .migration-lead { max-width: 720px; margin-inline: auto; }
@@ -673,9 +676,12 @@ button, summary, .text-link, .work__link, .work__hint, .header-cta, .menu-toggle
 .migration-button { display: inline-flex; padding: 18px 28px; background: var(--navy); color: white; font: 600 16px/1.9 "Hiragino Sans", sans-serif; }
 .migration-button:hover { background: var(--green); }
 @media (min-width: 960px) {
-  .topics__inner { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 20px; }
-  .topics__text { grid-column: 3; grid-row: 1; font-size: 15.5px; }
-  .topics a { grid-column: 4; font-size: 14px; }
+  .topics { padding: 20px 24px; }
+  .topics__inner { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 4px 20px; }
+  .topics__icon { width: 52px; height: 52px; }
+  .topics__head { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .topics__text { grid-column: 3; grid-row: 1 / span 2; font-size: 18px; }
+  .topics a { grid-column: 4; grid-row: 1 / span 2; justify-self: end; }
   .hikkoshi-page .section { padding-block: 80px; }
   .hikkoshi-page .inner { max-width: 960px; }
   .hikkoshi-page .section:not(:has(.migration-options)) .inner { max-width: 720px; }
