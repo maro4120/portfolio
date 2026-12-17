@@ -649,3 +649,35 @@ button, summary, .text-link, .work__link, .work__hint, .header-cta, .menu-toggle
   .home #works .kaizen__ttl { font-size: 28px; }
   .kaizen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 }
+
+/* Migration support and compact home announcement (2026-12-17). */
+.topics { background: #e1efeb; color: var(--navy); border-bottom: 1px solid #12776b30; padding: 12px 24px; }
+.topics__inner { max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; }
+.topics__label { font: 600 12px/1.5 "Josefin Sans", sans-serif; color: var(--green); }
+.topics time, .topics a { font-size: 12px; }
+.topics a { grid-column: 3; grid-row: 1; font-family: "Hiragino Sans", sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+.topics__text { grid-column: 1 / -1; grid-row: 2; min-width: 0; font-size: 14px; line-height: 1.7; }
+.hikkoshi-page .section { padding-block: 56px; }
+.hikkoshi-page .section:nth-child(even) { background: #e8f0ec; }
+.hikkoshi-page .migration-lead { max-width: 720px; margin-inline: auto; }
+.migration-list { padding-left: 1.4em; margin: 0; }
+.migration-list li + li { margin-top: 16px; }
+.migration-list li::marker { color: var(--green); }
+.migration-card { padding: 28px 24px; border: 1px solid #12776b50; background: #fff9; }
+.migration-card h3 { color: var(--navy); margin-bottom: 20px; font-size: 20px; }
+.migration-options { display: grid; gap: 24px; }
+.migration-note { margin-top: 28px; }
+.migration-flow { list-style: none; padding: 0; margin: 0; text-align: center; }
+.migration-flow li + li::before { content: '↓'; display: block; color: var(--green); margin-block: 12px; }
+.migration-contact { text-align: center; }
+.migration-button { display: inline-flex; padding: 18px 28px; background: var(--navy); color: white; font: 600 16px/1.9 "Hiragino Sans", sans-serif; }
+.migration-button:hover { background: var(--green); }
+@media (min-width: 960px) {
+  .topics__inner { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 20px; }
+  .topics__text { grid-column: 3; grid-row: 1; font-size: 15.5px; }
+  .topics a { grid-column: 4; font-size: 14px; }
+  .hikkoshi-page .section { padding-block: 80px; }
+  .hikkoshi-page .inner { max-width: 960px; }
+  .hikkoshi-page .section:not(:has(.migration-options)) .inner { max-width: 720px; }
+  .migration-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
