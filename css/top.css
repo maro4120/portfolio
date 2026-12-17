@@ -651,7 +651,8 @@ button, summary, .text-link, .work__link, .work__hint, .header-cta, .menu-toggle
 }
 
 /* Migration support and compact home announcement (2026-12-17). */
-.topics { background: var(--navy); color: #fff; padding: 16px 20px; border-block: 3px solid #2bb3a3; }
+.topics { background: var(--navy); color: #fff; padding: 12px; }
+.topics__inner { border: 3px solid #ea7a3c; border-radius: 10px; padding: 14px 16px; }
 .topics__inner { max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
 .topics__icon { grid-row: 1 / span 2; width: 44px; height: 44px; color: #2bb3a3; }
 .topics__head { display: flex; align-items: center; gap: 10px; }
